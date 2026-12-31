@@ -1,0 +1,7 @@
+title: R2D2
+views:
+  - title: R2D2
+    path: mapa
+    type: panel
+    cards:
+      - type: custom:r2d2-pc
