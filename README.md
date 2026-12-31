@@ -1,6 +1,6 @@
 # R2D2 pro Home Assistant
 
-Mapa, úklid místností, plánování, údržba, nastavení a statistiky na jedné stránce. Na PC se zobrazí dva sloupce. V mobilní aplikaci jsou části pod sebou.
+Mapa, úklid místností, plánování, údržba, nastavení a statistiky na jedné stránce. Na PC se zobrazí dva sloupce. V úzkém okně do 980 px včetně a na telefonu se otevře Mapa. Tlačítko Nastavení zobrazí plánování, údržbu, volby vysavače a statistiky. Přepnutí zachová výběr místností i rozpracovaný plán.
 
 ## Požadavky
 

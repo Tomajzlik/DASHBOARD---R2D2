@@ -17,6 +17,19 @@ class R2D2Desktop extends HTMLElement {
     });
     const right=document.createElement('div');right.className='right';
     right.append(...sections.slice(0,3));detail.append(right);
+    const pages=document.createElement('nav');
+    pages.className='mobile-pages';
+    pages.setAttribute('aria-label','R2D2');
+    pages.innerHTML='<button type="button" aria-pressed="true"><ha-icon icon="mdi:map-outline"></ha-icon>Mapa</button><button type="button" aria-pressed="false"><ha-icon icon="mdi:cog-outline"></ha-icon>Nastavení</button>';
+    r.dataset.page='map';
+    [...pages.children].forEach((button,index)=>{
+      button.onclick=()=>{
+        r.dataset.page=index?'settings':'map';
+        for(const item of pages.children)item.setAttribute('aria-pressed',String(item===button));
+        r.scrollTop=0;
+      };
+    });
+    r.prepend(pages);
     r.querySelectorAll('[role=tabpanel]').forEach(p=>{p.hidden=false;p.setAttribute('role','region')});
     const style=document.createElement('style');style.textContent=`
     :host{display:block;container-type:inline-size}
@@ -59,17 +72,25 @@ class R2D2Desktop extends HTMLElement {
     #r2detail .plan-form [role=status]{font-size:12px;padding-top:4px}
     #r2detail .plan-form .save-plan{flex:0 0 auto}
     #r2detail .plan-form button[aria-pressed=true]{background:var(--gold);color:#322609}
+    .mobile-pages{display:none}
     @container(max-width:980px){
-      #ha-proposal{display:flex;flex-direction:column;padding:10px}
+      #ha-proposal{display:flex;flex-direction:column;padding:10px;height:calc(100dvh - var(--header-height,56px));overflow-y:auto;scrollbar-width:thin}
+      #ha-proposal>*{flex-shrink:0}
+      .mobile-pages{order:-3;display:flex;position:sticky;top:-10px;z-index:5;gap:8px;background:var(--primary-background-color,Canvas);padding:8px 0}
+      .mobile-pages button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;flex:1;background:var(--surface);color:var(--ink);border:0;border-radius:16px;font:600 16px system-ui}
+      .mobile-pages button[aria-pressed=true]{background:var(--on);color:var(--onink)}
+      #ha-proposal[data-page=map] #r2detail main,#ha-proposal[data-page=settings] #ha-robot:not([hidden]){display:none}
+      #r2detail main>section,#r2detail .right{flex-shrink:0}
+      #ha-proposal .service-status{order:-2}
       #ha-proposal #ha-robot:not([hidden]){flex:none;height:480px}
       #r2top{order:-2}#ha-robot{order:-1}
     }`;
     style.textContent+=`
     #ha-robot .rooms button{touch-action:manipulation;user-select:none;-webkit-touch-callout:none}
     @container(max-width:680px){
-      #ha-proposal{padding:10px 10px max(16px,env(safe-area-inset-bottom));gap:16px}
+      #ha-proposal{padding:10px 10px max(16px,env(safe-area-inset-bottom));gap:8px}
       #ha-proposal #ha-robot:not([hidden]){height:auto;grid-template-rows:auto auto auto}
-      #ha-proposal #ha-robot main{grid-template-columns:1fr;grid-template-rows:clamp(240px,38dvh,410px) auto}
+      #ha-proposal #ha-robot main{grid-template-columns:1fr;grid-template-rows:clamp(225px,calc(100dvh - 510px),460px) auto}
       #ha-proposal #ha-robot header{font-size:13px;gap:6px}
       #ha-robot .rooms{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;overflow:visible}
       #ha-proposal #ha-robot .rooms button{display:grid;min-height:46px;gap:1px;justify-content:center}
